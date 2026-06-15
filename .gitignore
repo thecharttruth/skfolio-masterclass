@@ -2,8 +2,12 @@
 .venv/
 venv/
 __pycache__/
+*.py[cod]
+*.egg-info/
 .ipynb_checkpoints/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
 # Secrets and local-only config
 .env
@@ -18,3 +22,13 @@ internal/
 collector/
 secret-registry/
 exports/private/
+
+# Local data downloads
+data/*.parquet
+data/*.json
+!data/README.md
+
+# Build artifacts
+dist/
+build/
+*.whl

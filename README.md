@@ -40,6 +40,45 @@ Learners can experiment freely in Colab, but they will not overwrite the origina
 - `README.md`: how to open and use the notebook.
 - `notebooks/`: the public Notebook 01 file.
 - `data/README.md`: short note explaining where the notebook data comes from.
+- `requirements.txt`: pinned minimum versions of the packages used in the notebook.
+- `pyproject.toml`: project metadata, optional dev dependencies, and linting/formatting config.
+- `scripts/validate_notebook.py`: an offline validation script that checks notebook structure without downloading data.
+- `.github/workflows/validate.yml`: CI workflow that runs validation, linting, and tests on every push/PR.
+- `.pre-commit-config.yaml`: optional pre-commit hooks for formatting, linting, and notebook validation.
+- `LICENSE`: MIT license.
+
+## Local Development
+
+You can run the notebook locally as well as in Colab.
+
+```bash
+# Create a virtual environment
+python -m venv .venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+
+# Install runtime and dev dependencies
+pip install -r requirements.txt
+pip install -e ".[dev]"
+
+# (Optional) install pre-commit hooks
+pre-commit install
+
+# Validate the notebook structure (no data download, no package installs)
+python scripts/validate_notebook.py
+
+# Run the small test suite
+pytest tests/ -v
+```
+
+## Continuous Integration
+
+Every push and pull request triggers a GitHub Actions workflow that:
+
+1. Installs dependencies from `requirements.txt` and `pyproject.toml`.
+2. Runs `scripts/validate_notebook.py` to verify notebook JSON and cell structure.
+3. Lints Python files with `ruff`.
+4. Checks formatting with `black`.
+5. Runs `pytest`.
 
 ## Data
 
