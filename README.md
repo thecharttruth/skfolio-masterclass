@@ -62,7 +62,7 @@ This notebook is for education only. It is not financial advice, investment advi
 
 ## Support The Series
 
-If this free notebook helps you, please support The Chart Truth on social media by following, liking, commenting, or sharing. That signal helps decide how quickly Notebook 02 and the rest of the masterclass are released.
+If this free notebook helps you, please support The Chart Truth on social media by following, liking, commenting, or sharing. 
 
 - X: [@thecharttruth](https://x.com/thecharttruth)
 - YouTube: [@TheChartTruth](https://www.youtube.com/@TheChartTruth)
